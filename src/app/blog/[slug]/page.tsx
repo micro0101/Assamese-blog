@@ -23,6 +23,7 @@ import prisma from "@/lib/prisma";
 import { PostStatus } from "@prisma/client";
 import { cn } from "cn";
 import { BlogPostJsonLd } from "@/components/seo/JsonLd";
+import { getSiteUrl } from "@/lib/site-url";
 import { TornPaperDivider } from "@/components/ui/TornPaperDivider";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
@@ -58,7 +59,7 @@ export async function generateMetadata({
     };
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = getSiteUrl();
   const postUrl = `${siteUrl}/blog/${post.slug}`;
   const isAssamese = post.language === "AS";
 

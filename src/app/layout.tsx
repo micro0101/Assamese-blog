@@ -27,6 +27,7 @@ const newsreader = Newsreader({
 });
 
 import { PersonJsonLd } from "@/components/seo/JsonLd";
+import { getSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: {
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Prof. Surajit Borkotokey" }],
   creator: "Prof. Surajit Borkotokey",
   publisher: "Prof. Surajit Borkotokey",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(getSiteUrl()),
   alternates: {
     canonical: "/",
     types: {

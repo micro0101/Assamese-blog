@@ -1,11 +1,12 @@
 import prisma from "@/lib/prisma";
 import { PostStatus, type Post } from "@prisma/client";
 import { NextResponse } from "next/server";
+import { getSiteUrl } from "@/lib/site-url";
 
 export const revalidate = 3600; // Cache RSS feed for 1 hour
 
 export async function GET() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = getSiteUrl();
 
   let posts: any[] = [];
   if (process.env.DATABASE_URL) {
